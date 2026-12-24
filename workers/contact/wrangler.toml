@@ -1,20 +1,13 @@
-name = "kalliman-site"
-main = "src/worker.js"
+name = "kalliman-contact"
+main = "src/index.js"
 compatibility_date = "2026-12-01"
 workers_dev = false
 
-routes = [
-  { pattern = "www.kalliman.com", custom_domain = true },
-  { pattern = "kalliman.com", custom_domain = true },
-]
-
-[assets]
-directory = "public"
-binding = "ASSETS"
-# The Worker runs first so that kalliman.com can be redirected to www.kalliman.com.
-run_worker_first = true
+# Cloudflare creates the DNS record and certificate for api.kalliman.com on the first deploy.
+routes = [{ pattern = "api.kalliman.com", custom_domain = true }]
 
 [vars]
+ALLOWED_ORIGINS = "https://www.kalliman.com"
 CONTACT_FROM = "form@kalliman.com"
 # CONTACT_TO (the inbox that receives the messages) is a secret: npx wrangler secret put CONTACT_TO
 

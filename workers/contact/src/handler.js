@@ -2,11 +2,14 @@
 const MAX_BODY_BYTES = 16 * 1024;
 const EMAIL = /^[^\s@<>()[\],;:"\\]+@[^\s@<>()[\],;:"\\]+\.[^\s@<>()[\],;:"\\]+$/;
 
-const reply = (status, error) =>
-  Response.json(error ? { ok: false, error } : { ok: true }, {
-    status,
-    headers: { 'Cache-Control': 'no-store' },
-  });
+// The page is on GitHub Pages and this Worker on api.kalliman.com, so the browser needs CORS headers.
+const cors = (origin) => ({
+  'Access-Control-Allow-Origin': origin,
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Max-Age': '86400',
+  Vary: 'Origin',
+});
 
 const oneLine = (text) => text.replace(/[\r\n]+/g, ' ').trim();
 
@@ -22,10 +25,21 @@ function valid({ name, email, message, website }) {
 }
 
 /** `send(data)` delivers the email; `allow(ip)` is the rate limit. Both are passed in so this runs in tests. */
-export async function handleContact(request, { send, allow }) {
+export async function handleContact(request, { send, allow, allowedOrigins }) {
+  if (new URL(request.url).pathname !== '/contact') return new Response('Not found', { status: 404 });
+
+  // Only the site's own pages may post here.
+  const origin = request.headers.get('Origin');
+  if (!allowedOrigins.includes(origin)) return Response.json({ ok: false, error: 'forbidden' }, { status: 403 });
+
+  const reply = (status, error) =>
+    Response.json(error ? { ok: false, error } : { ok: true }, {
+      status,
+      headers: { 'Cache-Control': 'no-store', ...cors(origin) },
+    });
+
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(origin) });
   if (request.method !== 'POST') return reply(405, 'invalid');
-  // Only this site's own page may post here.
-  if (request.headers.get('Origin') !== new URL(request.url).origin) return reply(403, 'forbidden');
   if (!(request.headers.get('Content-Type') ?? '').startsWith('application/json')) return reply(415, 'invalid');
   if (Number(request.headers.get('Content-Length') ?? 0) > MAX_BODY_BYTES) return reply(413, 'too-large');
 

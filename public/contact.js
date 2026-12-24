@@ -26,7 +26,7 @@ document.addEventListener('submit', async (event) => {
   button.disabled = true;
   status.textContent = text.sending;
   try {
-    const response = await fetch('/contact', {
+    const response = await fetch('https://api.kalliman.com/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(Object.fromEntries(new FormData(sent))),

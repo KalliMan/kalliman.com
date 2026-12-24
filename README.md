@@ -1,30 +1,31 @@
 # kalliman.com
 
-Plain HTML, CSS and a little JavaScript, no framework and no build step. The page is in `public/`. `src/` is a small Cloudflare Worker that serves it and emails the contact form.
-The domain stays registered at GoDaddy; only its nameservers move to Cloudflare.
+My projects page. Plain HTML, CSS and a little JavaScript, no framework and no build step.
+
+- `public/` is the page, hosted on GitHub Pages. English is `public/index.html` and Bulgarian is
+  `public/bg/index.html`; change both together.
+- `workers/contact/` is a small Cloudflare Worker on `api.kalliman.com` that emails the contact form.
+
+A push to `main` deploys both (see `.github/workflows/`).
 
 ## One-time setup
 
-1. Cloudflare: add the site `kalliman.com` (Free plan). At GoDaddy, replace the nameservers with the two
-   Cloudflare shows. Wait until Cloudflare says the site is active.
-2. Cloudflare DNS: delete the imported parking records for `kalliman.com` and `www`.
-3. Cloudflare Email Routing: enable it, add your own inbox as a destination address and confirm the email you
+The domain stays registered at GoDaddy; only its nameservers move to Cloudflare.
+
+1. **Cloudflare:** add `kalliman.com` (Free plan). At GoDaddy, replace the nameservers with the two Cloudflare
+   shows. Wait until Cloudflare says the site is active.
+2. **DNS in Cloudflare:** delete the imported parking records, then add these, all as "DNS only":
+   - `CNAME` `www` to `kalliman.github.io`
+   - `A` `@` to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`
+3. **GitHub:** Settings, Pages, set the custom domain to `www.kalliman.com`, then turn on "Enforce HTTPS" once
+   it is offered.
+4. **Email Routing in Cloudflare:** enable it, add your inbox as a destination address and confirm the email you
    get, then create a rule that forwards `contact@kalliman.com` to it.
-4. In this folder:
-
-       npx wrangler@latest login
-       npx wrangler@latest secret put CONTACT_TO    (your own inbox, the one confirmed in step 3)
-       npx wrangler@latest deploy
-
-## Check
-
-Send a message with the form at https://www.kalliman.com/#contact and see that it arrives.
-
-## Later changes
-
-Edit the files and run `npx wrangler@latest deploy` again.
-
-The English page is `public/index.html` and the Bulgarian one `public/bg/index.html`. Change both together.
+5. **Secrets for the Worker** (GitHub: Settings, Secrets and variables, Actions):
+   - `CLOUDFLARE_API_TOKEN`: from the "Edit Cloudflare Workers" token template, limited to `kalliman.com`
+   - `CLOUDFLARE_ACCOUNT_ID`: shown on the domain's overview page
+   - `CONTACT_TO`: the inbox confirmed in step 4
+6. Actions, "Deploy contact Worker", "Run workflow". Then send a test message from the page.
 
 ## License
 

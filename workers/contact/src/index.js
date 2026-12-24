@@ -1,17 +1,11 @@
-// Serves the page from public/ and receives the contact form at /contact.
+// The contact Worker: receives the form at api.kalliman.com/contact and emails it. The page itself is on GitHub Pages.
 import { EmailMessage } from 'cloudflare:email';
-import { buildMime, handleContact } from './contact.js';
+import { buildMime, handleContact } from './handler.js';
 
 export default {
   async fetch(request, env) {
-    const url = new URL(request.url);
-    if (url.hostname === 'kalliman.com') {
-      url.hostname = 'www.kalliman.com';
-      return Response.redirect(url.toString(), 301);
-    }
-    if (url.pathname !== '/contact') return env.ASSETS.fetch(request);
-
     return handleContact(request, {
+      allowedOrigins: env.ALLOWED_ORIGINS.split(',').map((o) => o.trim()),
       async send(data) {
         const raw = buildMime(
           data,
