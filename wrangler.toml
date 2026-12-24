@@ -1,0 +1,31 @@
+name = "kalliman-site"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+routes = [
+  { pattern = "www.kalliman.com", custom_domain = true },
+  { pattern = "kalliman.com", custom_domain = true },
+]
+
+[assets]
+directory = "public"
+binding = "ASSETS"
+# The Worker runs first so that kalliman.com can be redirected to www.kalliman.com.
+run_worker_first = true
+
+[vars]
+CONTACT_FROM = "form@kalliman.com"
+# CONTACT_TO (the inbox that receives the messages) is a secret: npx wrangler secret put CONTACT_TO
+
+[[send_email]]
+name = "SEND_EMAIL"
+
+# At most 5 messages a minute from one IP address.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "2001"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60
