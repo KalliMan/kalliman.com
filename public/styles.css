@@ -68,7 +68,7 @@ body {
 a { color: var(--primary); text-underline-offset: 3px; }
 a:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 h1, h2 { color: var(--heading); font-family: "Literata", Georgia, serif; font-weight: 600; letter-spacing: -0.01em; }
-.wrap { width: min(62rem, 100% - 2.5rem); margin-inline: auto; }
+.wrap { width: min(79rem, 100% - 2.5rem); margin-inline: auto; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; z-index: 1; padding: .5rem 1rem; background: var(--card); }
 
@@ -89,7 +89,7 @@ h1, h2 { color: var(--heading); font-family: "Literata", Georgia, serif; font-we
 
 .intro { padding-block: 2.75rem 2rem; }
 h1 { margin: 0 0 .75rem; font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.2; }
-.intro p { max-width: 38rem; margin: 0; color: var(--muted-foreground); font-size: 1.1rem; }
+.intro p { max-width: 48rem; margin: 0; color: var(--muted-foreground); font-size: 1.1rem; }
 
 #stack { margin-top: 4rem; scroll-margin-top: 1rem; }
 .stack { margin: 1rem 0 0; font-size: .95rem; }
@@ -97,7 +97,6 @@ h1 { margin: 0 0 .75rem; font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.2
 .stack div:last-child { border-bottom: 1px solid var(--border); }
 .stack dt { color: var(--muted-foreground); }
 .stack dd { margin: 0; }
-.stack { max-width: 46rem; }
 @media (max-width: 30rem) { .stack div { grid-template-columns: 1fr; gap: 0; } }
 
 /* Projects, laid out like recipe cards: picture first, then the name and a short line of facts */
@@ -121,7 +120,7 @@ footer { margin-top: 4rem; border-top: 1px solid var(--border); color: var(--mut
 footer p { max-width: 38rem; }
 
 /* Contact form */
-#contact { margin-top: 4rem; max-width: 34rem; scroll-margin-top: 1rem; }
+#contact { margin-top: 4rem; max-width: 40rem; scroll-margin-top: 1rem; }
 #contact h2 { margin-bottom: .35rem; }
 #contact > p { margin: 0 0 1.25rem; color: var(--muted-foreground); }
 #contact-form { display: grid; gap: 1rem; }
